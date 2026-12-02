@@ -1,0 +1,7 @@
+# macOS metadata (never publish)
+.DS_Store
+._*
+.!*!._*
+
+# Python virtualenv
+venv/

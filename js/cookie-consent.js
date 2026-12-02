@@ -1,6 +1,6 @@
 /**
  * Cookie Consent Manager for Proyectual Studio
- * Uses Google Consent Mode v2 (Basic)
+ * Uses Google Consent Mode v2 (Advanced: tag loads with consent denied, sends cookieless pings until accepted)
  * https://developers.google.com/tag-platform/security/guides/consent
  */
 

@@ -358,7 +358,7 @@
               <div class="option-chip" onclick="selectStructuralOption(this,'wallType','reinforced_concrete')">RC Wall</div>
               <div class="option-chip" onclick="selectStructuralOption(this,'wallType','cement_blocks')">Cement Blocks</div>
               <div class="option-chip" onclick="selectStructuralOption(this,'wallType','steel_frame')">Steel Frame</div>
-              <div class="option-chip" onclick="selectStructuralOption(this,'wallType','timber_frame')">Timber Frame</div>
+              <div class="option-chip" onclick="selectStructuralOption(this,'wallType','timber_frame')">Wood Frame</div>
             </div>
             <div class="vol-badge" id="wallVolBadge">— m³ walls</div>
           </div>
@@ -374,7 +374,7 @@
                 <div class="option-chip selected" onclick="selectStructuralOption(this,'slabType','flat_slab')">Concrete Flat</div>
                 <div class="option-chip" onclick="selectStructuralOption(this,'slabType','ribbed_slab')">Concrete Ribbed</div>
                 <div class="option-chip" onclick="selectStructuralOption(this,'slabType','hollow_core')">Concrete Hollow</div>
-                <div class="option-chip" onclick="selectStructuralOption(this,'slabType','timber_plank')">Timber Plank</div>
+                <div class="option-chip" onclick="selectStructuralOption(this,'slabType','timber_plank')">Wood Plank</div>
                 <div class="option-chip" onclick="selectStructuralOption(this,'slabType','steel_deck')">Steel Deck</div>
               </div>
               <div class="vol-badge" id="slabVolBadge">— m³ slabs</div>
@@ -392,7 +392,7 @@
                 <div class="option-chip selected" onclick="selectStructuralOption(this,'columnType','rc_square')">RC Square</div>
                 <div class="option-chip" onclick="selectStructuralOption(this,'columnType','rc_round')">RC Round</div>
                 <div class="option-chip" onclick="selectStructuralOption(this,'columnType','steel')">Steel</div>
-                <div class="option-chip" onclick="selectStructuralOption(this,'columnType','timber')">Timber</div>
+                <div class="option-chip" onclick="selectStructuralOption(this,'columnType','timber')">Wood</div>
               </div>
               <div id="rebarPctGroup" style="display:block;">
                 <label style="font-size:0.75rem; color:#000; font-weight:bold; margin-top:0.5rem; display:block;">Rebar % (RC only)</label>
@@ -422,7 +422,7 @@
             <div class="option-row">
               <div class="option-chip selected" onclick="selectStructuralOption(this,'beamType','concrete')">Concrete</div>
               <div class="option-chip" onclick="selectStructuralOption(this,'beamType','steel')">Steel</div>
-              <div class="option-chip" onclick="selectStructuralOption(this,'beamType','timber')">Timber</div>
+              <div class="option-chip" onclick="selectStructuralOption(this,'beamType','timber')">Wood</div>
             </div>
             <label style="font-size:0.75rem; color:#000; font-weight:bold; display:block; margin-top:0.5rem;">Beam Spacing (m)</label>
             <input type="range" min="3" max="9" step="0.5" value="5" class="range-slider" id="beamSpacingSlider" oninput="updateDisplay()">
@@ -797,8 +797,8 @@
       'Energy (50yr)': SERIES[4],        'Energía (50yr)': SERIES[4],
       'Waste Reduction': SERIES[3],      'Reducción Residuos': SERIES[3],
       'Steel Frame': SERIES[7],          'Steel': SERIES[7],          'Acero': SERIES[7],
-      'Timber Frame': SERIES[3],         'Timber': SERIES[3],         'Madera': SERIES[3],
-      'Concrete Beams': SERIES[1],       'Steel Beams': SERIES[7],    'Timber Beams': SERIES[3]
+      'Timber Frame': SERIES[3],         'Timber': SERIES[3],         'Wood Frame': SERIES[3],    'Wood': SERIES[3],         'Madera': SERIES[3],
+      'Concrete Beams': SERIES[1],       'Steel Beams': SERIES[7],    'Timber Beams': SERIES[3], 'Wood Beams': SERIES[3]
     };
 
     // Process-based carbon breakdown by construction lifecycle (A1-A5 framework)
@@ -1646,7 +1646,7 @@
             constructionArea: carbonState.projectSize + ' m²',
             location: carbonState.location,
             buildingType: carbonState.buildingType,
-            primaryMaterial: (carbonState.concrete > 0 ? 'Concrete' : carbonState.steel > 0 ? 'Steel' : 'Timber')
+            primaryMaterial: (carbonState.concrete > 0 ? 'Concrete' : carbonState.steel > 0 ? 'Steel' : 'Wood')
           },
           full: {
             totalEmissions: totalEmissions,

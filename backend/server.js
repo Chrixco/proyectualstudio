@@ -189,7 +189,7 @@ app.post('/generate-carbon-pdf', (req, res) => {
     yPos = addSectionTitle(doc, 'Material Breakdown', yPos);
     yPos = addRow(doc, 'Concrete Amount:', full.concreteAmount || 'Not specified', yPos);
     yPos = addRow(doc, 'Steel Amount:', full.steelAmount || 'Not specified', yPos, true);
-    yPos = addRow(doc, 'Timber Amount:', full.timberAmount || 'Not specified', yPos);
+    yPos = addRow(doc, 'Wood Amount:', full.timberAmount || 'Not specified', yPos);
     yPos += 20;
 
     // Disclaimer
