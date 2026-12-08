@@ -345,29 +345,6 @@
           <!-- Math CAPTCHA -->
           <div id="captchaSection" style="display: none;">
             <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
-              <!-- Timer Circle -->
-              <div style="position: relative; flex-shrink: 0;">
-                <svg width="80" height="80" viewBox="0 0 80 80" style="transform: rotate(-90deg);">
-                  <defs>
-                    <filter id="yellowGlow">
-                      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                      <feMerge>
-                        <feMergeNode in="coloredBlur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                      </feMerge>
-                    </filter>
-                  </defs>
-                  <!-- Background circle -->
-                  <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(0, 0, 0, 0.1)" stroke-width="4"/>
-                  <!-- Yellow glow circle -->
-                  <circle cx="40" cy="40" r="35" fill="none" stroke="#FFD500" stroke-width="4" opacity="0.4" filter="url(#yellowGlow)"/>
-                  <!-- Progress circle -->
-                  <circle id="timerCircle" cx="40" cy="40" r="35" fill="none" stroke="#000000" stroke-width="4" stroke-dasharray="219.8" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.3s linear;"/>
-                </svg>
-                <!-- Timer text in center -->
-                <div id="timerText" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; color: #000000; font-size: 1.1rem;">30s</div>
-              </div>
-
               <!-- Question and Input -->
               <div style="flex: 1;">
                 <p id="captchaQuestion" style="font-weight: bold; color: #000000; margin-bottom: 1rem;">What is 5 + 3?</p>
@@ -476,52 +453,9 @@
     // Rate limiting & security
     const RATE_LIMIT_ATTEMPTS = 3;
     const RATE_LIMIT_TIMEOUT = 60000; // 60 seconds in milliseconds
-    const ANSWER_EXPIRY_TIME = 30000; // 30 seconds in milliseconds
     let failedAttempts = 0;
     let lastFailureTime = 0;
     let isRateLimited = false;
-    let timerInterval = null;
-
-    function updateTimerDisplay() {
-      const currentTime = Date.now();
-      const questionData = captchaValidator.getQuestionData();
-      const timeRemaining = Math.max(0, questionData.expiryTime - currentTime);
-      const secondsRemaining = Math.ceil(timeRemaining / 1000);
-      const percentageRemaining = Math.max(0, timeRemaining / ANSWER_EXPIRY_TIME);
-
-      // Update text
-      const timerText = document.getElementById('timerText');
-      if (timerText) {
-        timerText.textContent = secondsRemaining + 's';
-      }
-
-      // Update circle progress (circumference = 2 * π * r = 2 * 3.14159 * 35 ≈ 219.8)
-      const timerCircle = document.getElementById('timerCircle');
-      if (timerCircle) {
-        const circumference = 219.8;
-        const offset = circumference * (1 - percentageRemaining);
-        timerCircle.style.strokeDashoffset = offset;
-      }
-
-      // Stop timer when expired
-      if (timeRemaining <= 0) {
-        clearInterval(timerInterval);
-      }
-    }
-
-    function startTimer() {
-      // Clear any existing timer
-      if (timerInterval) {
-        clearInterval(timerInterval);
-      }
-
-      // Initial update
-      updateTimerDisplay();
-
-      // Update every 100ms for smooth animation
-      timerInterval = setInterval(updateTimerDisplay, 100);
-    }
-
     function generateCaptcha() {
       const num1 = Math.floor(Math.random() * 10) + 1;
       const num2 = Math.floor(Math.random() * 10) + 1;
@@ -537,8 +471,6 @@
       document.getElementById('captchaAnswer').value = '';
       document.getElementById('captchaDisplay').textContent = '-';
 
-      // Start the countdown timer
-      startTimer();
 
       // Regenerate randomized buttons
       generateRandomButtons();
@@ -905,8 +837,8 @@
       if (captchaValidator.isExpired()) {
         showFormStatus(
           currentLang === 'en'
-            ? 'Time expired. New question generated. Please try again.'
-            : 'Tiempo expirado. Nueva pregunta generada. Por favor intenta de nuevo.',
+            ? 'The security question was refreshed. Please answer the new question.'
+            : 'La pregunta de seguridad se renovó. Por favor responde la nueva pregunta.',
           'error'
         );
         generateCaptcha();

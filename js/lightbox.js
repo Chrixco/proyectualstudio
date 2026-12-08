@@ -250,7 +250,8 @@
     // Build gallery array
     const gallery = [];
     images.forEach(img => {
-      if (img.closest('a')) return;
+      // Linked images and anything marked data-no-lightbox (e.g. funder logos) stay out
+      if (img.closest('a') || img.closest('[data-no-lightbox]')) return;
       // data-full: original file when the page shows a lighter copy
       gallery.push({ src: img.dataset.full || img.src, alt: img.alt, element: img });
     });
