@@ -249,15 +249,21 @@
 
     // Build gallery array
     const gallery = [];
+    const clickable = [];
     images.forEach(img => {
       // Linked images and anything marked data-no-lightbox (e.g. funder logos) stay out
       if (img.closest('a') || img.closest('[data-no-lightbox]')) return;
       // data-full: original file when the page shows a lighter copy
-      gallery.push({ src: img.dataset.full || img.src, alt: img.alt, element: img });
+      const src = img.dataset.full || img.src;
+      // A photo shown twice on the page (e.g. lead image and panel) appears once in the carousel
+      let index = gallery.findIndex(item => item.src === src);
+      if (index === -1) {
+        index = gallery.push({ src, alt: img.alt }) - 1;
+      }
+      clickable.push({ img, index });
     });
 
-    gallery.forEach((imgData, index) => {
-      const img = imgData.element;
+    clickable.forEach(({ img, index }) => {
       if (img.dataset.lightbox === 'initialized') return;
 
       img.dataset.lightbox = 'initialized';
@@ -266,7 +272,7 @@
       img.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openLightbox(img.dataset.full || img.src, img.alt, gallery, index);
+        openLightbox(gallery[index].src, img.alt, gallery, index);
       });
     });
   }
