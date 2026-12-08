@@ -26,7 +26,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://proyectualst.com'
 META = json.loads((ROOT / 'scripts' / 'es-meta.json').read_text(encoding='utf-8'))
-ES_PAGES = set(META)  # source paths, e.g. 'index.html', 'pages/c3.html'
+# Unfinished pages listed in scripts/drafts.txt stay in the repo but are not published
+DRAFTS = {line.strip() for line in (ROOT / 'scripts' / 'drafts.txt').read_text(encoding='utf-8').splitlines()
+          if line.strip() and not line.startswith('#')}
+ES_PAGES = set(META) - DRAFTS  # source paths, e.g. 'index.html', 'pages/c3.html'
 
 # Never published
 SKIP_DIRS = {'.git', '.github', 'venv', '_site', 'scripts', '__pycache__'}
@@ -197,6 +200,9 @@ def build_sitemap(out):
     src = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
     if 'xmlns:xhtml' not in src:
         src = src.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ', 1)
+    for page in DRAFTS:
+        loc = re.escape(SITE + public_url(page))
+        src = re.sub(r'\s*<url>\s*<loc>' + loc + r'</loc>.*?</url>', '', src, flags=re.S)
     extra = []
     for page in sorted(ES_PAGES):
         en, es = SITE + public_url(page), SITE + es_url(page)
@@ -218,7 +224,8 @@ def main():
 
     for path in ROOT.rglob('*'):
         rel = path.relative_to(ROOT)
-        if any(p in SKIP_DIRS for p in rel.parts) or SKIP_FILE.search(path.name):
+        if (any(p in SKIP_DIRS for p in rel.parts) or SKIP_FILE.search(path.name)
+                or rel.as_posix() in DRAFTS):
             continue
         if path.is_file():
             dest = out / rel

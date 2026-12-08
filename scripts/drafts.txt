@@ -1,0 +1,3 @@
+# Pages kept in the repo but not published (no English or Spanish version,
+# not in the sitemap). Delete a line to publish that page on the next push.
+pages/object-design.html
