@@ -137,6 +137,13 @@ def build_es(page):
     # Spanish content into the HTML itself
     for el in soup.select('[data-es]'):
         value = el['data-es']
+        # Plain wording around live child elements (e.g. a currency span the
+        # calculator updates by id): replace only the text, as js/tools/i18n.js does
+        text = next((t for t in el.find_all(string=True, recursive=False) if t.strip()), None)
+        if '<' not in value and el.find(True) is not None and text is not None:
+            lead, trail = re.match(r'^(\s*).*?(\s*)$', str(text), re.S).groups()
+            text.replace_with(lead + value + trail)
+            continue
         el.clear()
         if '<' in value:
             el.append(BeautifulSoup(value, 'html.parser'))

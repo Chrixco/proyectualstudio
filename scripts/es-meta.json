@@ -75,6 +75,26 @@
     "title": "Supermanzana Cuenca — Recuperar las calles para las personas | Proyectual Studio",
     "description": "Una estrategia de diseño urbano para el centro histórico de Cuenca: el tráfico se desvía a los bordes y las calles interiores se convierten en parques lineales, plazas y superficies peatonales compartidas."
   },
+  "pages/tools.html": {
+    "title": "Herramientas gratuitas para arquitectura | Proyectual Studio",
+    "description": "Herramientas en línea gratuitas: calculadora de costos de construcción, paneles solares, huella de carbono y rentabilidad de inversiones. Sin conocimientos previos."
+  },
+  "pages/calculator.html": {
+    "title": "Calculadora de costos de construcción de casa en Ecuador | Proyectual Studio",
+    "description": "Calcule el costo de construir su casa en Ecuador. Calculadora en línea gratuita para proyectos de arquitectura y construcción."
+  },
+  "pages/solar-calculator.html": {
+    "title": "Calculadora de paneles solares | Proyectual Studio",
+    "description": "Calcule el potencial de energía solar de su techo y cuánto puede ahorrar. Herramienta gratuita para el diseño de sistemas solares en cubierta."
+  },
+  "pages/carbon-calculator.html": {
+    "title": "Calculadora de huella de carbono para edificios | Proyectual Studio",
+    "description": "Calcule la huella de carbono de su proyecto de arquitectura según materiales como hormigón, acero, ladrillo y madera. Herramienta gratuita para Ecuador y Alemania."
+  },
+  "pages/investment-calculator.html": {
+    "title": "Calculadora de rentabilidad de inversión inmobiliaria | Proyectual Studio",
+    "description": "Calcule la rentabilidad y el retorno de inversión (ROI) de un proyecto de construcción en Ecuador o Alemania. Herramienta gratuita."
+  },
   "pages/un_mundo_mejor.html": {
     "title": "Un Mundo Mejor — Marcha por el agua, la vida y la dignidad en Cuenca",
     "description": "El 16 de septiembre de 2025, más de 100.000 personas llenaron las calles de Cuenca, Ecuador, para defender las cuencas hídricas del país frente a la minería extractivista."
