@@ -981,7 +981,7 @@
               <button class="country-btn active" data-country="ecuador" onclick="selectCountry('ecuador')" data-en="Ecuador" data-es="Ecuador">Ecuador</button>
               <button class="country-btn" data-country="germany" onclick="selectCountry('germany')" data-en="Germany" data-es="Alemania">Germany</button>
             </div>
-            <div class="info-badge" id="countryInfo">Base currency: USD</div>
+            <div class="info-badge" id="countryInfo" data-en="Base currency: USD" data-es="Moneda base: USD">Base currency: USD</div>
           </div>
 
           <!-- 1b. Project Purpose Section (Moved before other inputs) -->
@@ -1646,6 +1646,7 @@
         rentalYield: 0.05,
         appreciation: 0.03,
         info: 'Growing sustainable market, lower construction costs',
+        infoEs: 'Mercado sostenible en crecimiento, costos de construcción más bajos',
         typicalCostPerM2: RATE_TABLE.ecuador.typical,
         typicalCostRange: RATE_TABLE.ecuador.typicalRange,
         finishCosts: {
@@ -1662,6 +1663,7 @@
         rentalYield: 0.04,
         appreciation: 0.03,
         info: 'Stable market, high energy efficiency standards',
+        infoEs: 'Mercado estable, altos estándares de eficiencia energética',
         typicalCostPerM2: RATE_TABLE.germany.typical,
         typicalCostRange: RATE_TABLE.germany.typicalRange,
         finishCosts: {
@@ -2461,7 +2463,9 @@
       applyAreaDefaults(country);
 
       const costRange = countryData[country].typicalCostRange;
-      document.getElementById('countryInfo').textContent = `Base currency: ${currency} ${currencySymbol} - Typical construction: ${costRange} - ${countryData[country].info}`;
+      document.getElementById('countryInfo').textContent = currentLang === 'es'
+        ? `Moneda base: ${currency} ${currencySymbol} - Construcción típica: ${costRange} - ${countryData[country].infoEs}`
+        : `Base currency: ${currency} ${currencySymbol} - Typical construction: ${costRange} - ${countryData[country].info}`;
 
       // Update calculation method hints with new country data
       const calcMethod = document.querySelector('input[name="calcMethod"]:checked').value;
