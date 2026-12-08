@@ -1,0 +1,86 @@
+{
+  "index.html": {
+    "title": "Proyectual Studio | Arquitectura y Urbanismo | Arquitectura en madera | Cuenca, Ecuador",
+    "description": "Proyectual Arquitectura y Urbanismo. Estudio de arquitectura en madera, diseño sostenible y resiliencia climática en Cuenca, Ecuador."
+  },
+  "pages/about_us.html": {
+    "title": "Nosotros | Proyectual Studio | Christian Corral",
+    "description": "Sobre Proyectual Studio y su fundador Christian Corral. Arquitectura, urbanismo e investigación crítica, fundado en Cuenca, Ecuador en 2018."
+  },
+  "pages/aesop-drosendorf-2026.html": {
+    "title": "One Health City — Conferencia magistral, AESOP PhD Workshop 2026, Drosendorf",
+    "description": "Conferencia magistral de Christian Werthmann y Christian Corral en el AESOP PhD Workshop 2026, Spatial Planning at the Fringes, castillo de Drosendorf, 22 de septiembre de 2026."
+  },
+  "pages/architecture.html": {
+    "title": "Proyectual Arquitectura | Arquitectura en madera y diseño sostenible | Cuenca, Ecuador",
+    "description": "Proyectual Arquitectura: arquitectura con madera, diseño sostenible y construcción responsable en Cuenca, Ecuador y Latinoamérica."
+  },
+  "pages/bhfberlin.html": {
+    "title": "BHF Berlín — Hacia una ciudad porosa y sostenible | Proyectual Studio",
+    "description": "Una visión urbana para Berlín que reinterpreta el castillo utópico como un barrio radicalmente poroso, donde pasado y futuro se entrelazan y pequeños lotes impulsan el cambio urbano."
+  },
+  "pages/c3.html": {
+    "title": "Centro de escalada C-TR3S — Reutilización adaptativa en Cuenca | Proyectual Studio",
+    "description": "Un edificio industrial vacío en Cuenca, Ecuador, convertido en centro de escalada. Placas de hormigón plegadas y estructura de acero hacen de la arquitectura una topografía escalable. Construido en 2019."
+  },
+  "pages/casatresgeneraciones.html": {
+    "title": "Casa de Tres Generaciones — Casa costera en Salinas | Proyectual Studio",
+    "description": "Una residencia costera en Salinas, Ecuador, que entreteje tres viviendas independientes alrededor de un jardín compartido, equilibrando privacidad, confort climático y vida familiar."
+  },
+  "pages/ccbbuilding.html": {
+    "title": "Edificio CCB — Uso mixto en ladrillo y madera en Cuenca | Proyectual Studio",
+    "description": "Un edificio esquinero de uso mixto en Cuenca, Ecuador. Ladrillo artesanal y madera de pino local en un lote de 180 m², con mampostería reinterpretada que enmarca vistas al cerro Cabogana."
+  },
+  "pages/contact.html": {
+    "title": "Contacto | Proyectual Studio | Cuenca, Ecuador",
+    "description": "Contacte a Proyectual Studio para proyectos de arquitectura y diseño urbano. Con sede en Cuenca, Ecuador."
+  },
+  "pages/eorc-healthy-city.html": {
+    "title": "Caminos hacia una ciudad saludable — Charla EORC, Universidad de Würzburg",
+    "description": "Christian Werthmann y Christian Corral presentan el marco y el índice One Health City en el Earth Observation Research Cluster, Universidad de Würzburg, marzo de 2026."
+  },
+  "pages/farmacia.html": {
+    "title": "Farmacia Las Morlaquitas — Farmacia de esquina, Cuenca | Proyectual Studio",
+    "description": "Una farmacia de barrio en una esquina de Cuenca, Ecuador. Remodelación comercial de 2019 que combina una fachada de vidrio abierta con muros de ladrillo y hormigón que mantienen el espacio fresco."
+  },
+  "pages/floodedfutures.html": {
+    "title": "Futuros Inundados — Aumento del nivel del mar e informalidad urbana en Guayaquil",
+    "description": "Investigación doctoral con Summa Cum Laude y apoyo del DAAD: planificación por escenarios para la resiliencia climática, el aumento del nivel del mar y la informalidad urbana en Guayaquil, Ecuador."
+  },
+  "pages/jardimColombo.html": {
+    "title": "Lecciones desde Jardim Colombo — Urbanismo participativo, São Paulo",
+    "description": "Notas de campo desde Jardim Colombo, São Paulo: cómo el proyecto Fazendinhando de Ester Carro mejora el espacio de la favela mediante arquitectura participativa e intervenciones de paisaje."
+  },
+  "pages/leine.html": {
+    "title": "Vivir junto al Leine — Vivienda en la ribera, Hannover | Proyectual Studio",
+    "description": "Vivienda adaptativa junto al río en Hannover, Alemania. Premio de Maestría BDA 2016 por traducir principios tipológicos en una forma urbana contemporánea y adaptada al clima."
+  },
+  "pages/missinglinks.html": {
+    "title": "Missing Links — El Jardín Botánico de Lisboa desplegado en la ciudad | Proyectual Studio",
+    "description": "Un jardín botánico lineal para Lisboa que extiende la red verde de la ciudad mediante calles plantables. Mención de Honor, Botanical Turn 2026."
+  },
+  "pages/object-design.html": {
+    "title": "Diseño de objetos — La forma al servicio de la función | Proyectual Studio",
+    "description": "Objetos diseñados como herramientas y no como decoración: un proceso centrado en las personas, con materiales locales y sostenibles, prototipos iterativos y una simplicidad atemporal."
+  },
+  "pages/plantme.html": {
+    "title": "PlantMe — Reforestación y acción climática en Sinincay, Ecuador",
+    "description": "Una colaboración con Renderless.eu en Sinincay, Ecuador: plantación de bosques nativos, protección de fuentes de agua y programas comunitarios de educación climática."
+  },
+  "pages/research.html": {
+    "title": "Investigación | Proyectual Studio | Cuenca, Ecuador",
+    "description": "Investigación sobre urbanismo sostenible, informalidad urbana, resiliencia climática y diseño centrado en las personas, por Proyectual Studio."
+  },
+  "pages/superblock.html": {
+    "title": "Supermanzana Cuenca — Recuperar las calles para las personas | Proyectual Studio",
+    "description": "Una estrategia de diseño urbano para el centro histórico de Cuenca: el tráfico se desvía a los bordes y las calles interiores se convierten en parques lineales, plazas y superficies peatonales compartidas."
+  },
+  "pages/un_mundo_mejor.html": {
+    "title": "Un Mundo Mejor — Marcha por el agua, la vida y la dignidad en Cuenca",
+    "description": "El 16 de septiembre de 2025, más de 100.000 personas llenaron las calles de Cuenca, Ecuador, para defender las cuencas hídricas del país frente a la minería extractivista."
+  },
+  "pages/urban_design.html": {
+    "title": "Proyectual Urbanismo | Diseño urbano y ciudades sostenibles | Cuenca, Ecuador",
+    "description": "Proyectual Urbanismo: diseño urbano, planificación sostenible y resiliencia climática en Cuenca, Ecuador y Latinoamérica."
+  }
+}

@@ -251,7 +251,8 @@
     const gallery = [];
     images.forEach(img => {
       if (img.closest('a')) return;
-      gallery.push({ src: img.src, alt: img.alt, element: img });
+      // data-full: original file when the page shows a lighter copy
+      gallery.push({ src: img.dataset.full || img.src, alt: img.alt, element: img });
     });
 
     gallery.forEach((imgData, index) => {
@@ -264,7 +265,7 @@
       img.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openLightbox(img.src, img.alt, gallery, index);
+        openLightbox(img.dataset.full || img.src, img.alt, gallery, index);
       });
     });
   }

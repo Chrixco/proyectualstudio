@@ -5,3 +5,7 @@
 
 # Python virtualenv
 venv/
+
+# Local build output (scripts/build_site.py)
+_site/
+__pycache__/
